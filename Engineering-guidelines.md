@@ -107,8 +107,7 @@ The general naming pattern is `AspNet.Plus.<area>.<subarea>`.
 
 ### Build system
 
-We are using a new system called KoreBuild, which is built using the sake build tools. The sake project is available here: https://github.com/sakeproject/sake
-
+TBD
 
 ### Unit tests
 
@@ -207,7 +206,7 @@ For example, when looking for the user's home directory, on Windows the variable
 
 ```c#
 var homeDir = Environment.GetEnvironmentVariable("USERPROFILE") 
-                  ?? Environment.GetEnvironmentVariable("HOME");
+           ?? Environment.GetEnvironmentVariable("HOME");
 ```
 
 #### File path separators
@@ -222,9 +221,7 @@ As a modern set of frameworks, usage of internal types and members is allowed, b
 
 `InternalsVisibleTo` is used only to allow a unit test to test internal types and members of its runtime assembly. We do not use `InternalsVisibleTo` between two runtime assemblies.
 
-If two runtime assemblies need to share common helpers then we will use a "shared source" solution with build-time only packages. Check out the https://github.com/aspnet/Mvc/tree/dev/src/Microsoft.AspNet.Mvc.Common project and how it is referenced from the `project.json` files of sibling projects.
-
-If two runtime assemblies need to call each other's APIs, the APIs must be public. If we need it, it is likely that our customers need it.
+If two runtime assemblies need to share common helpers then we will use a "shared source" solution with build-time only packages. If two runtime assemblies need to call each other's APIs, the APIs must be public. If we need it, it is likely that our customers need it.
 
 
 ### Argument null checking
